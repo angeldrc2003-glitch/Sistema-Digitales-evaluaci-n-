@@ -1,0 +1,57 @@
+#include <iostream>
+using namespace std;
+
+class Velocidad {
+private:
+    double distancia;
+    double tiempo;
+    double velocidad;
+
+public:
+    Velocidad() {
+        distancia = 0;
+        tiempo = 1;
+        velocidad = 0;
+    }
+
+    void ingresar() {
+        cout << "Distancia recorrida (km): ";
+        cin >> distancia;
+
+        cout << "Tiempo empleado (horas): ";
+        cin >> tiempo;
+    }
+
+    void calcular() {
+        if (tiempo > 0) {
+            velocidad = distancia / tiempo;
+        } else {
+            cout << "El tiempo no puede ser cero." << endl;
+            velocidad = 0;
+        }
+    }
+
+    void mostrar() {
+        cout << "Velocidad promedio: " << velocidad << endl;
+    }
+};
+
+int main() {
+    Velocidad movimiento;
+
+    movimiento.ingresar();
+    movimiento.calcular();
+    movimiento.mostrar();
+
+    return 0;
+}
+
+/*
+VALORES DE PRUEBA UTILIZADOS:
+
+Distancia: 150 km
+Tiempo: 3 horas
+
+Resultado:
+Velocidad = 50 km/h
+*/

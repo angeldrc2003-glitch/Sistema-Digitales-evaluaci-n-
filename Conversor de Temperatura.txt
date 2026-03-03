@@ -1,0 +1,51 @@
+#include <iostream>
+using namespace std;
+
+class ConversorTemperatura {
+private:
+    double celsius;
+    double fahrenheit;
+    double kelvin;
+
+public:
+    ConversorTemperatura() {
+        celsius = 0;
+        fahrenheit = 0;
+        kelvin = 0;
+    }
+
+    void ingresarDatos() {
+        cout << "Ingrese grados Celsius: ";
+        cin >> celsius;
+    }
+
+    void convertir() {
+        fahrenheit = (celsius * 9.0 / 5.0) + 32;
+        kelvin = celsius + 273.15;
+    }
+
+    void mostrarResultados() {
+        cout << "Grados Fahrenheit: " << fahrenheit << endl;
+        cout << "Grados Kelvin: " << kelvin << endl;
+    }
+};
+
+int main() {
+    ConversorTemperatura obj;
+
+    obj.ingresarDatos();
+    obj.convertir();
+    obj.mostrarResultados();
+
+    return 0;
+}
+
+/*
+VALORES DE PRUEBA UTILIZADOS:
+
+Celsius ingresado: 25
+
+Resultados obtenidos:
+Fahrenheit: 77
+Kelvin: 298.15
+*/

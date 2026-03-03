@@ -1,0 +1,58 @@
+#include <iostream>
+using namespace std;
+
+class InteresSimple {
+private:
+    double capital;
+    double tasa;
+    double tiempo;
+    double interes;
+
+public:
+    InteresSimple() {
+        capital = 0;
+        tasa = 0;
+        tiempo = 0;
+        interes = 0;
+    }
+
+    void pedirDatos() {
+        cout << "Capital: ";
+        cin >> capital;
+
+        cout << "Tasa (ejemplo 0.10): ";
+        cin >> tasa;
+
+        cout << "Tiempo (en años): ";
+        cin >> tiempo;
+    }
+
+    void calcular() {
+        interes = capital * tasa * tiempo;
+    }
+
+    void mostrar() {
+        cout << "Interes Simple calculado: " << interes << endl;
+    }
+};
+
+int main() {
+    InteresSimple calculo;
+
+    calculo.pedirDatos();
+    calculo.calcular();
+    calculo.mostrar();
+
+    return 0;
+}
+
+/*
+VALORES DE PRUEBA UTILIZADOS:
+
+Capital: 1000
+Tasa: 0.05
+Tiempo: 2 años
+
+Resultado:
+Interes = 100
+*/

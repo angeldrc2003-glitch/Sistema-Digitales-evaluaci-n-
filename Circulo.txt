@@ -1,0 +1,52 @@
+#include <iostream>
+using namespace std;
+
+class Circulo {
+private:
+    double radio;
+    double area;
+    double longitud;
+
+public:
+    Circulo() {
+        radio = 0;
+        area = 0;
+        longitud = 0;
+    }
+
+    void leerRadio() {
+        cout << "Ingrese el radio: ";
+        cin >> radio;
+    }
+
+    void operar() {
+        double pi = 3.1416;
+        area = pi * radio * radio;
+        longitud = 2 * pi * radio;
+    }
+
+    void imprimir() {
+        cout << "Area del circulo: " << area << endl;
+        cout << "Longitud de la circunferencia: " << longitud << endl;
+    }
+};
+
+int main() {
+    Circulo figura;
+
+    figura.leerRadio();
+    figura.operar();
+    figura.imprimir();
+
+    return 0;
+}
+
+/*
+VALORES DE PRUEBA UTILIZADOS:
+
+Radio: 5
+
+Resultados:
+Area = 78.54
+Longitud = 31.416
+*/
